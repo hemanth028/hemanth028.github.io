@@ -108,4 +108,4 @@
     status.textContent = "Opening your email app. If nothing opens, email me directly at " + CONTACT_EMAIL + ".";
     form.reset();
   });
-})();   
+})();

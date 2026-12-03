@@ -95,7 +95,7 @@
         <div class="stat"><strong>100%</strong><span>Functional coverage on 2 verification projects</span></div>
         <div class="stat"><strong>13×</strong><span>System speedup, Kalman Filter accelerator</span></div>
         <div class="stat"><strong>AIR 5</strong><span>eYRC, IIT Bombay</span></div>
-        <div class="stat"><strong>6</strong><span>RTL design &amp; verification projects</span></div>
+        <div class="stat"><strong>7</strong><span>RTL design &amp; verification projects</span></div>
       </div>
     </section>
 
@@ -171,7 +171,7 @@
           </div>
           <div class="skill-card reveal">
             <h3><i class="fa-solid fa-vial-circle-check"></i> Verification Methodologies</h3>
-            <div class="badges"><span>UVM</span><span>Assertions (SVA)</span><span>Clock Domain Crossing (CDC)</span><span>Coverage-Driven Verification</span><span>Constrained-Random Stimulus</span><span>Functional &amp; Code Coverage</span><span>Scoreboarding</span><span>Waveform Debugging</span></div>
+            <div class="badges"><span>UVM</span><span>Assertions (SVA)</span><span>Clock Domain Crossing (CDC)</span><span>Coverage-Driven Verification</span><span>Constrained-Random Stimulus</span><span>Functional &amp; Code Coverage</span><span>Scoreboarding</span><span>Waveform Debugging</span><span>UVM RAL (Register Layer)</span></div>
           </div>
           <div class="skill-card reveal">
             <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
@@ -290,12 +290,37 @@
             <ul class="bullets">
               <li>Supports reads and writes, single transfers, and incrementing (INCR4/8/16) and wrapping (WRAP4/8/16) bursts.</li>
               <li>Master FSM with IDLE, NONSEQ, SEQ, BUSY and ERROR states; separate Address Generation Unit and Burst Controller blocks kept modular for reuse.</li>
-              <li>SystemVerilog environment with agent, BFM, generator, monitor and scoreboard.</li>
-              <li>All <strong>14 verification scenarios pass</strong>, including address wrapping, write-data pipeline timing, HREADY wait states and HRESP error handling.</li>
+              <li>SystemVerilog environment with agent, BFM, generator, monitor and scoreboard, built alongside the RTL to catch protocol violations and corner cases.</li>
+              <li>All <strong>10 test scenarios pass</strong>, including address wrapping, write-data pipeline timing, HREADY wait states and HRESP error handling.</li>
+              <li>Constrained-random regressions run over multiple seeds and merged into one coverage database, with testbench code excluded from the DUT results.</li>
+              <li>Merged results: <strong>94.46% total coverage</strong>, <strong>100% functional coverage</strong> (91 of 91 bins), 97.14% statement, 96.61% branch, 100% FEC expression, 95.23% FEC condition and <strong>100% FSM</strong> (all 4 states, 7 transitions).</li>
+              <li>Protocol <strong>SVA bound to the DUT</strong> checks HTRANS behaviour during wait states and BUSY/SEQ sequencing; all <strong>20 of 20 assertions covered</strong> and passing.</li>
+              <li>Toggle coverage is the lowest metric at 66.69%; wider address/data randomization and justified exclusions for constant bits are in progress.</li>
             </ul>
-            <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>AMBA AHB</span><span>FSM</span></div>
+            <div class="tags"><span>Verilog</span><span>SystemVerilog</span><span>AMBA AHB</span><span>SVA</span><span>Functional &amp; Code Coverage</span><span>FSM</span></div>
             <div class="project-links">
               <a href="https://github.com/hemanth028/AHB-Master-Design-And-Verification" class="repo-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View on GitHub</a>
+            </div>
+          </article>
+
+          <!-- 3b. APB RAL -->
+          <article class="project-card reveal">
+            <div class="project-top">
+              <i class="fa-solid fa-table-list project-icon"></i>
+              <span class="date">UVM · RAL</span>
+            </div>
+            <h3>APB Slave Register Block · UVM with RAL</h3>
+            <p class="project-desc">A UVM testbench with a Register Abstraction Layer (RAL) model that verifies a small register-based APB slave.</p>
+            <ul class="bullets">
+              <li>DUT is an APB slave with 7 registers of four access types: RW, RO, W1C and RC (clear on read), with hardware-driven fields marked volatile in the RAL model.</li>
+              <li>Testbench has an APB master agent, scoreboard, functional coverage (address, read/write, error and CTRL mode, with crosses), an interface with clocking blocks and 3 SVA protocol assertions.</li>
+              <li>Explicit prediction: a monitor-fed predictor keeps the RAL mirror correct even for accesses that bypass RAL.</li>
+              <li>Slave inserts wait states (driver handles <code>PREADY</code> with a timeout) and returns <code>PSLVERR</code> on unmapped or unaligned addresses, latching the address in <code>ERR_ADDR</code>.</li>
+              <li>Four tests (directed, RAL smoke, built-in hardware reset sequence, RAL set/update/mirror) all <strong>pass with 0 UVM_ERROR and 0 UVM_FATAL</strong>; the directed test reaches <strong>93.45% functional coverage</strong>.</li>
+            </ul>
+            <div class="tags"><span>UVM</span><span>RAL</span><span>SystemVerilog</span><span>AMBA APB</span><span>SVA</span><span>Functional Coverage</span></div>
+            <div class="project-links">
+              <a href="https://github.com/hemanth028/UVM-Verification-of-an-APB-Slave-Register-Block-with-RAL-" class="repo-link" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View on GitHub</a>
             </div>
           </article>
 
